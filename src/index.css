@@ -1,6 +1,77 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
 @import "tailwindcss";
-
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
+
+  /* Fonts Family */
+
+  --font-display: "Inter", sans-serif;
+
+  /*  */
+
+  /* ===================================== */
+
+  /* Colors */
+
+  --color-primary: #FFFFFF;
+  --color-secondary: #1A1A1A;
+
+  /*  */
+
+  /* ===================================== */
+
+  /* Texts-Size */
+
+  --text-3.5xl: 32px;
+
+  /*  */
+
+  /* ===================================== */
+
+  /* Spacing */
+
+  --spacing-8.5: 30px;
+  --spacing-3.6: 14.5px;
+  --spacing-13: 54px;
+  --spacing-1.1: 5px;
+
+  /*  */
+
+  /* ===================================== */
+
+  /* Breakpoints */
+
+  --breakpoint-tablet: 834px;
+  --breakpoint-desktop: 1440px;
+
+  /*  */
+
+}
+
+/* Dark-Mode */
+[data-theme="dark"] {
+  /* Colors */
+  --color-primary: #090D1F;
+  --color-secondary: #FFFFFF;
+  /*  */
+
+}
+
+@layer components {
+
+  .theme-button {
+    @apply flex flex-row-reverse gap-4 text-2xl px-4 py-2 rounded-full cursor-pointer text-primary bg-secondary;
+  }
+
+  /* Dark-Mode */
+
+  [data-theme="dark"] {
+
+    .theme-button {
+      @apply flex-row;
+    }
+  }
+
+  /*  */
 }
