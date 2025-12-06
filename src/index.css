@@ -16,6 +16,7 @@
 
   --color-primary: #FFFFFF;
   --color-secondary: #1A1A1A;
+  --color-border: #00000057;
 
   /*  */
 
@@ -24,6 +25,8 @@
   /* Texts-Size */
 
   --text-3.5xl: 32px;
+  --text-10-xl: 160.8px;
+  --text-11-xl: 243.8px;
 
   /*  */
 
@@ -31,10 +34,10 @@
 
   /* Spacing */
 
-  --spacing-8.5: 30px;
-  --spacing-3.6: 14.5px;
-  --spacing-13: 54px;
   --spacing-1.1: 5px;
+  --spacing-3.6: 14.5px;
+  --spacing-7.5: 30px;
+  --spacing-13: 54px;
 
   /*  */
 
@@ -54,6 +57,7 @@
   /* Colors */
   --color-primary: #090D1F;
   --color-secondary: #FFFFFF;
+  --color-border: #FFFFFF;
   /*  */
 
 }
@@ -62,6 +66,10 @@
 
   .theme-button {
     @apply flex flex-row-reverse gap-4 text-2xl px-4 py-2 rounded-full cursor-pointer text-primary bg-secondary;
+  }
+
+  .white-spacing {
+    @apply px-3.6 desktop:px-28
   }
 
   /* Dark-Mode */

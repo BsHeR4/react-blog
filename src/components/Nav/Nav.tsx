@@ -13,7 +13,7 @@ import ThemeButton from "../ThemeButton/ThemeButton"
  */
 const Nav = ({ title, navItems }: navPropsInterface) => {
     return (
-        <nav className="flex justify-between items-center py-6 tablet:py-7 desktop:py-8.5">
+        <nav className="flex justify-between items-center py-6 tablet:py-7 desktop:py-7.5 white-spacing">
             <h1 className="font-semibold text-lg desktop:text-xl">{title}</h1>
             <div className="hidden tablet:flex items-center gap-3.5">
                 <NavItems navItems={navItems} />

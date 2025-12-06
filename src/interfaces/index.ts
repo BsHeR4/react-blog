@@ -39,3 +39,12 @@ export interface ThemeInterface {
     darkModeOn: boolean,
     setDarkModeOn: React.Dispatch<React.SetStateAction<boolean>>
 }
+
+/**
+ * @interface HeroPropsInterface
+ * @description Defines the properties required for the Hero component
+ * @property {string} title - The main title to be displayed in the hero section
+ */
+export interface HeroPropsInterface {
+    title: string;
+}
