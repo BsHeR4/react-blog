@@ -1,3 +1,6 @@
+import type { CardMode } from "../types/cardMode"
+import type { TagColor } from "../types/tag"
+
 /**
  * @interface navPropsInterface
  * @description Interface defining properties for the Nav and Drawer components
@@ -46,5 +49,53 @@ export interface ThemeInterface {
  * @property {string} title - The main title to be displayed in the hero section
  */
 export interface HeroPropsInterface {
-    title: string;
+    title: string
+}
+
+/**
+ * @interface TagPropsInterface
+ * @description Defines the required properties for the Tag component
+ * @property {string} title - The visible text displayed inside the tag (e.g., "Design")
+ * @property {TagColor} color - The predefined color key used to style the tag
+ */
+export interface TagPropsInterface {
+    title: string
+    color: TagColor
+}
+
+/**
+ * @interface BlogCardPropsInterface
+ * @description Defines all properties required for the BlogCard component
+ * @property {string} img - The URL or path to the blog post's main image
+ * @property {string} author - The name of the blog post's author
+ * @property {string} publishDate - The date the post was published (formatted string)
+ * @property {string} title - The main title of the blog post
+ * @property {string} description - A short summary or excerpt of the blog post content
+ * @property {Array<TagPropsInterface>} tags - A list of tags associated with the post
+ * @property {string} link - The target URL for the full blog post
+ * @property {CardMode} [cardMode] - Optional, Defines the layout: 'vertical' (default) or 'horizontal'
+ * @property {string} [className] - Optional, Custom CSS classes for styling overrides
+ */
+export interface BlogCardPropsInterface {
+
+    img: string
+    author: string
+    publishDate: string
+    title: string
+    description: string
+    tags: Array<TagPropsInterface>
+    link: string
+    cardMode?: CardMode
+    className?: string
+}
+
+/**
+ * @interface SectionProps
+ * @description Defines the properties for the Section component
+ * @property {string} title - The title of the section displayed as h2
+ * @property {React.ReactNode} children - The content elements inside the section
+ */
+export interface SectionPropsInterface {
+    title: string
+    children: React.ReactNode
 }

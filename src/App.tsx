@@ -3,7 +3,7 @@ import Nav from "./components/Nav/Nav"
 import { useState } from "react"
 import ThemeContext from "./context/ThemeContext"
 import navbarData from "./consts/navbar"
-import Hero from "./components/Hero/Hero"
+import Hero from "./pages/home/sections/Hero"
 
 /**
  * @component
@@ -23,7 +23,6 @@ function App() {
     <ThemeContext.Provider value={{ darkModeOn, setDarkModeOn }}>
       <div data-theme={darkModeOn ? "dark" : "light"} className="font-display bg-primary text-secondary">
         <Nav title={navbarData.title} navItems={navbarData.navItems} />
-        <Hero title="THE BLOG" />
         <Outlet />
       </div>
     </ThemeContext.Provider>

@@ -1,4 +1,4 @@
-import type { HeroPropsInterface } from "../../interfaces"
+import type { HeroPropsInterface } from "../../../interfaces"
 
 /**
  * @component
