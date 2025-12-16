@@ -1,6 +1,4 @@
-import type React from "react"
 import type { SectionPropsInterface } from "../../interfaces"
-
 
 /**
  * @component
@@ -11,7 +9,7 @@ import type { SectionPropsInterface } from "../../interfaces"
  */
 const Section = ({ title, children }: SectionPropsInterface) => {
     return (
-        <section className="white-spacing">
+        <section className="white-spacing py-8">
             <h2 className="text-2xl font-semibold pb-8">{title}</h2>
             {children}
         </section>

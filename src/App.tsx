@@ -21,7 +21,7 @@ function App() {
 
   return (
     <ThemeContext.Provider value={{ darkModeOn, setDarkModeOn }}>
-      <div data-theme={darkModeOn ? "dark" : "light"} className="font-display bg-primary text-secondary">
+      <div data-theme={darkModeOn ? "dark" : "light"} className={`${darkModeOn && "dark"} font-display bg-primary text-secondary`}>
         <Nav title={navbarData.title} navItems={navbarData.navItems} />
         <Outlet />
       </div>
