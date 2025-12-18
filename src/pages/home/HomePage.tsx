@@ -17,7 +17,7 @@ const HomePage = () => {
   const blogs = useSelector(selectAllBlogs)
 
   // Fetch the list of recent blog posts from the Redux store
-  const recentBlogs = useSelector(selectRecentBlogs)
+  const recentBlogs = useSelector(selectRecentBlogs())
 
   return (
     <div>
