@@ -26,12 +26,26 @@ export const selectAllBlogs = createSelector(
  * @function selectRecentBlogs
  * @description Memoized selector to retrieve the first 4 blog posts, typically used for the "Recent blogs" section
  * The selection is stable unless the 'blogs' state itself changes
+ * @param {number} maxRange - The number of blog posts to return (default: 4)
  * @returns {BlogCardPropsInterface[]} The array containing the first four blog posts
  */
-export const selectRecentBlogs = createSelector(
+export const selectRecentBlogs = (maxRange: number = 4) => createSelector(
     // Input selector: depends on the entire 'blogs' state
     [selectBlogState],
 
     // Output function: returns a slice containing the first 4 elements
-    blogs => blogs.slice(0, 4)
+    blogs => blogs.slice(0, maxRange)
+)
+
+/**
+ * @function selectBlogById
+ * @description A memoized selector that retrieves a specific blog post from the store by its ID
+ * It uses the `createSelector` utility to ensure optimal performance through memoization
+ * @param {string | undefined} id - The unique identifier of the blog post to find
+ * @returns {BlogCardPropsInterface | undefined} The matching blog object or undefined if no match is found
+ */
+export const selectBlogById = (id: string | undefined) => createSelector(
+    [selectBlogState],
+
+    blogs => blogs.find((blog) => blog.id == id)
 )
