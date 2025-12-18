@@ -41,6 +41,8 @@
 
   --color-gray-text: #667085;
 
+  --color-violet: #7F56D9;
+
   /*  */
 
   /* ===================================== */
@@ -82,7 +84,8 @@
   --color-primary: #090D1F;
   --color-secondary: #FFFFFF;
   --color-border: #FFFFFF;
-  /*  */
+  --color-gray-text: #C0C5D0
+    /*  */
 
 }
 
@@ -120,6 +123,10 @@
 
   .pagination {
     @apply flex flex-col gap-5 tablet:flex-row justify-between w-full items-center select-none
+  }
+
+  .link {
+    @apply text-gray-text underline underline-offset-4
   }
 
   /* Dark-Mode */

@@ -1,3 +1,4 @@
+import type { Block } from "../types/blockContent"
 import type { CardMode } from "../types/cardMode"
 import type { TagColor } from "../types/tag"
 
@@ -65,27 +66,29 @@ export interface TagPropsInterface {
 
 /**
  * @interface BlogCardPropsInterface
- * @description Defines all properties required for the BlogCard component
- * @property {string} img - The URL or path to the blog post's main image
- * @property {string} author - The name of the blog post's author
- * @property {string} publishDate - The date the post was published (formatted string)
- * @property {string} title - The main title of the blog post
- * @property {string} description - A short summary or excerpt of the blog post content
- * @property {Array<TagPropsInterface>} tags - A list of tags associated with the post
- * @property {string} link - The target URL for the full blog post
- * @property {CardMode} [cardMode] - Optional, Defines the layout: 'vertical' (default) or 'horizontal'
- * @property {boolean} lineClamping - Indicates whether clamping is active or not
- * @property {string} [className] - Optional, Custom CSS classes for styling overrides
+ * @description Comprehensive definition of all properties for a blog post and its card representation
+ * @property {string} id - The unique identifier for the blog post
+ * @property {string} title - The main headline of the blog post
+ * @property {string} author - The name of the person who wrote the post
+ * @property {string} description - A short excerpt or summary for the card view
+ * @property {string} publishDate - The date the post was made public
+ * @property {string} img - The URL or path to the featured cover image
+ * @property {Array<TagPropsInterface>} tags - A list of categories or tags assigned to the post
+ * @property {Block[]} [content] - Optional. An array of content blocks forming the body of the post
+ * @property {CardMode} [cardMode] - Optional. Defines visual layout: 'vertical', 'horizontal' or 'horizontal-vertical'
+ * @property {boolean} [lineClamping] - Optional. If true, limits the description text to a specific number of lines
+ * @property {string} [className] - Optional. Additional CSS classes for custom styling
  */
 export interface BlogCardPropsInterface {
 
-    img: string
-    author: string
-    publishDate: string
+    id: string
     title: string
+    author: string
     description: string
+    publishDate: string
+    img: string
     tags: Array<TagPropsInterface>
-    link: string
+    content?: Block[]
     cardMode?: CardMode
     lineClamping?: boolean
     className?: string
@@ -147,4 +150,134 @@ export interface PaginationProps {
  */
 export interface AllBlogPostsSectionProps {
     blogs: BlogCardPropsInterface[]
+}
+
+/**
+ * @interface BlogInterface
+ * @description Used for components that require a single blog object, such as a details page
+ * @property {BlogCardPropsInterface | undefined} blog - The blog post data or undefined if not found
+ */
+export interface BlogInterface {
+    blog: BlogCardPropsInterface | undefined
+}
+
+/**
+ * @interface InputInterface
+ * @description Defines the properties required for the Input component
+ * @property {string} name - The unique identifier for the input field, used in form data
+ * @property {string} type - The type of input element (e.g., 'text', 'email', 'password', 'number')
+ * @property {boolean} [required=true] - Optional. Specifies if the input is mandatory for form submission
+ * @property {string} placeholder - The hint text displayed inside the field before the user enters a value
+ * @property {string} [className] - Optional. Custom CSS classes for styling overrides and layout adjustments
+ */
+export interface InputInterface {
+    name: string
+    type: string
+    required?: boolean
+    placeholder: string
+    className?: string
+}
+
+/**
+ * @interface NewslettersInterface
+ * @description Defines the structure for the newsletter subscription section
+ * @property {string} header - The main title of the newsletter section
+ * @property {string} subheader - A secondary title or category label
+ * @property {string} description - A brief text explaining the benefits of subscribing
+ */
+export interface NewlattersInterface {
+    header: string
+    subheader: string
+    description: string
+}
+
+/**
+ * @interface ButtonPropsInterface
+ * @description Defines the properties for the Button component
+ * @property {string} title - The text label to be displayed inside the button
+ * @property {string} [className] - Optional custom CSS classes for additional styling or layout overrides
+ */
+export interface ButtonPropsInterface {
+    title: string
+    className?: string
+};
+
+// ---------------------------------------------------
+// Format Blog Content Interfaces
+// ---------------------------------------------------
+
+/**
+ * @interface TextNodeInterface
+ * @description Represents a segment of text with formatting options
+ */
+export interface TextNodeInterface {
+    text: string
+    bold?: boolean
+    link?: string
+}
+
+/**
+ * @interface BaseBlockInterface
+ * @description Internal base interface for all content blocks
+ */
+interface BaseBlockInterface {
+    type: string
+}
+
+/**
+ * @interface ParagraphBlockInterface
+ * @description A block representing a text paragraph
+ */
+export interface ParagraphBlockInterface extends BaseBlockInterface {
+    type: "paragraph"
+    content: TextNodeInterface[]
+}
+
+/**
+ * @interface HeadingBlockInterface
+ * @description A block representing a section heading
+ */
+export interface HeadingBlockInterface extends BaseBlockInterface {
+    type: "heading"
+    level: 2 | 3 | 4
+    content: TextNodeInterface[]
+}
+
+/**
+ * @interface ImageBlockInterface
+ * @description A block representing an image with metadata
+ */
+export interface ImageBlockInterface extends BaseBlockInterface {
+    type: "image"
+    src: string
+    alt?: string
+    caption?: string
+}
+
+/**
+ * @interface ListBlockInterface
+ * @description A block representing an ordered or unordered list
+ */
+export interface ListBlockInterface extends BaseBlockInterface {
+    type: "list"
+    ordered?: boolean
+    items: TextNodeInterface[][]
+}
+
+/**
+ * @interface TextSpanInterface
+ * @description A simple text span with basic formatting
+ */
+export interface TextSpanInterface {
+    text: string
+    bold?: boolean
+    underline?: boolean
+}
+
+/**
+ * @interface TextRenderPropsInterface
+ * @description Props for the TextRender component
+ */
+export interface TextRenderPropsInterface {
+    spans: TextNodeInterface[];
 }
