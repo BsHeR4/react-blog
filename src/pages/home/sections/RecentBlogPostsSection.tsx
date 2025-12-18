@@ -29,13 +29,13 @@ const RecentBlogPostsSection = ({ blogs }: { blogs: Array<BlogCardPropsInterface
                         return <BlogCard
                             className={classBlogCard(index)}
                             key={index}
+                            id={blog.id}
                             img={blog.img}
                             author={blog.author}
                             publishDate={blog.publishDate}
                             title={blog.title}
                             description={blog.description}
                             tags={blog.tags}
-                            link=""
                             cardMode={index == 0 ? "vertical" : index == blogs.length - 1 ? "horizontal-vertical" : "horizontal"}
                         />
                     })

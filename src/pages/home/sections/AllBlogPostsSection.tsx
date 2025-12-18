@@ -46,6 +46,7 @@ const AllBlogPostsSection = ({ blogs }: AllBlogPostsSectionProps) => {
         {/* Map over the currently visible blog posts and render a BlogCard for each */}
         {currentBlogs.map((blog, index) => (
           <BlogCard
+            id={blog.id}
             key={index}
             img={blog.img}
             author={blog.author}
@@ -53,7 +54,6 @@ const AllBlogPostsSection = ({ blogs }: AllBlogPostsSectionProps) => {
             title={blog.title}
             description={blog.description}
             tags={blog.tags}
-            link=""
             lineClamping
           />
         ))}
