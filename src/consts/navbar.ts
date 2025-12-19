@@ -17,7 +17,7 @@ const navbarData: navPropsInterface = {
         },
         {
             title: "Newsletter",
-            link: "/newsletter"
+            link: "/newslatter"
         },
     ]
 }

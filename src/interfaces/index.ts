@@ -78,6 +78,7 @@ export interface TagPropsInterface {
  * @property {CardMode} [cardMode] - Optional. Defines visual layout: 'vertical', 'horizontal' or 'horizontal-vertical'
  * @property {boolean} [lineClamping] - Optional. If true, limits the description text to a specific number of lines
  * @property {string} [className] - Optional. Additional CSS classes for custom styling
+ * @property {string} [imageClassName] - Optional. Additional CSS classes for custom image styling
  */
 export interface BlogCardPropsInterface {
 
@@ -92,6 +93,7 @@ export interface BlogCardPropsInterface {
     cardMode?: CardMode
     lineClamping?: boolean
     className?: string
+    imageClassName?: string
 }
 
 /**
@@ -200,7 +202,12 @@ export interface NewlattersInterface {
 export interface ButtonPropsInterface {
     title: string
     className?: string
-};
+}
+
+export interface RecentBlogPostsInterface {
+    blogs: Array<BlogCardPropsInterface>
+    sideMode?: boolean
+}
 
 // ---------------------------------------------------
 // Format Blog Content Interfaces

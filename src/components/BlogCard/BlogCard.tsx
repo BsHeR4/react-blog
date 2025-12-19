@@ -11,12 +11,12 @@ import { Link } from "react-router-dom";
  * @param {BlogCardPropsInterface} props - The properties of the card imported from the interface
  * @returns {JSX.Element}
  */
-const BlogCard = ({ id, img, author, publishDate, title, description, tags, cardMode = 'vertical', lineClamping = false, className }: BlogCardPropsInterface) => {
+const BlogCard = ({ id, img, author, publishDate, title, description, tags, cardMode = 'vertical', lineClamping = false, className, imageClassName }: BlogCardPropsInterface) => {
 
     return (
-        <Link to={`/blogs/${id}`}>
-            <div className={`flex ${`${cardMode}-blog-card`} ${className}`}>
-                <img className="h-full max-h-[255px]" src={img} alt={`${img}_image`} />
+        <Link to={`/blogs/${id}`} className={`${className}`}>
+            <div className={`flex ${`${cardMode}-blog-card`}`}>
+                <img className={`h-full max-h-[255px] ${imageClassName}`} src={img} alt={`${img}_image`} />
                 <div>
                     <span className="text-purple font-semibold text-sm">{author} • {publishDate}</span>
                     <div className="flex items-center justify-between">

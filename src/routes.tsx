@@ -1,7 +1,8 @@
 import { createBrowserRouter } from "react-router-dom"
 import App from "./App"
 import HomePage from "./pages/home/HomePage"
-import DetailBlogPage from "./pages/blog/BlogPage"
+import BlogPage from "./pages/blog/BlogPage"
+import NewslatterPage from "./pages/newslatter/NewslatterPage"
 
 const routes = createBrowserRouter([
     {
@@ -14,7 +15,11 @@ const routes = createBrowserRouter([
             },
             {
                 path: 'blogs/:id',
-                element: <DetailBlogPage />
+                element: <BlogPage />
+            },
+            {
+                path: 'newslatter',
+                element: <NewslatterPage />
             }
         ]
     }

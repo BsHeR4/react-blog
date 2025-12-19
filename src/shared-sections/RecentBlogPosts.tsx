@@ -1,5 +1,5 @@
-import BlogCard from "../components/BlogCard/BlogCard";
-import type { RecentBlogPostsInterface } from "../interfaces";
+import BlogCard from "../components/BlogCard/BlogCard"
+import type { RecentBlogPostsInterface } from "../interfaces"
 
 const RecentBlogPosts = ({ blogs, sideMode = true }: RecentBlogPostsInterface) => {
     const sideModeClass = sideMode
@@ -13,10 +13,10 @@ const RecentBlogPosts = ({ blogs, sideMode = true }: RecentBlogPostsInterface) =
             </h2>
             <div className={`grid ${sideModeClass} gap-8`}>
                 {blogs.map((blog, index) => {
-                    const isLast = index === blogs.length - 1;
+                    const isLast = index === blogs.length - 1
                     const lastItemClass = (!sideMode && isLast)
                         ? "tablet:col-span-2 desktop:col-span-1"
-                        : "";
+                        : ""
 
                     return (
                         <BlogCard

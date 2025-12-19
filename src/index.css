@@ -108,11 +108,11 @@
   }
 
   .horizontal-blog-card {
-    @apply flex flex-col gap-8 tablet:flex-row tablet:gap-6
+    @apply flex-col gap-8 tablet:flex-row tablet:gap-6
   }
 
   .horizontal-vertical-blog-card {
-    @apply gap-6 flex flex-col desktop:flex-row
+    @apply gap-8 flex-col desktop:flex-row
   }
 
   /*  */

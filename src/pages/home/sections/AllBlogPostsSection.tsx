@@ -54,6 +54,7 @@ const AllBlogPostsSection = ({ blogs }: AllBlogPostsSectionProps) => {
             title={blog.title}
             description={blog.description}
             tags={blog.tags}
+            imageClassName="tablet:min-h-[240px] desktop:min-h-[255px]"
             lineClamping
           />
         ))}
