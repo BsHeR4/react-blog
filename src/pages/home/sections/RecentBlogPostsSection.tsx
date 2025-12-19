@@ -23,23 +23,55 @@ const RecentBlogPostsSection = ({ blogs }: { blogs: Array<BlogCardPropsInterface
         <Section
             title="Recent blog posts"
         >
-            <div className="flex flex-col desktop:grid grid-cols-2 auto-rows-min gap-8">
-                {
-                    blogs.map((blog: BlogCardPropsInterface, index: number) => {
-                        return <BlogCard
-                            className={classBlogCard(index)}
-                            key={index}
-                            id={blog.id}
-                            img={blog.img}
-                            author={blog.author}
-                            publishDate={blog.publishDate}
-                            title={blog.title}
-                            description={blog.description}
-                            tags={blog.tags}
-                            cardMode={index == 0 ? "vertical" : index == blogs.length - 1 ? "horizontal-vertical" : "horizontal"}
-                        />
-                    })
-                }
+            <div className="flex flex-col desktop:grid grid-cols-2 gap-8">
+                <BlogCard
+                    className={"row-span-2"}
+                    id={blogs[0].id}
+                    img={blogs[0].img}
+                    author={blogs[0].author}
+                    publishDate={blogs[0].publishDate}
+                    title={blogs[0].title}
+                    description={blogs[0].description}
+                    tags={blogs[0].tags}
+                />
+                <div className="flex flex-col gap-8">
+                    <BlogCard
+                        className={"h-full"}
+                        id={blogs[1].id}
+                        img={blogs[1].img}
+                        author={blogs[1].author}
+                        publishDate={blogs[1].publishDate}
+                        title={blogs[1].title}
+                        description={blogs[1].description}
+                        tags={blogs[1].tags}
+                        cardMode="horizontal"
+                        lineClamping
+                    />
+                    <BlogCard
+                        className={"h-full"}
+                        id={blogs[2].id}
+                        img={blogs[2].img}
+                        author={blogs[2].author}
+                        publishDate={blogs[2].publishDate}
+                        title={blogs[2].title}
+                        description={blogs[2].description}
+                        tags={blogs[2].tags}
+                        cardMode="horizontal"
+                        lineClamping
+                    />
+                </div>
+                <BlogCard
+                    className={"h-full col-span-2 "}
+                    id={blogs[3].id}
+                    img={blogs[3].img}
+                    author={blogs[3].author}
+                    publishDate={blogs[3].publishDate}
+                    title={blogs[3].title}
+                    description={blogs[3].description}
+                    tags={blogs[3].tags}
+                    cardMode="horizontal-vertical"
+                    imageClassName="w-1/2"
+                />
             </div>
         </Section>
 
