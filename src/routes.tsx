@@ -3,6 +3,7 @@ import App from "./App"
 import HomePage from "./pages/home/HomePage"
 import BlogPage from "./pages/blog/BlogPage"
 import NewslatterPage from "./pages/newslatter/NewslatterPage"
+import NotFoundPage from "./pages/NotFoundPage/NotFoundPage"
 
 const routes = createBrowserRouter([
     {
@@ -22,6 +23,10 @@ const routes = createBrowserRouter([
                 element: <NewslatterPage />
             }
         ]
+    },
+    {
+        path: '*',
+        element: <NotFoundPage />
     }
 ])
 
